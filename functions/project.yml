@@ -1,0 +1,15 @@
+# DigitalOcean Functions project for the App Platform component "api".
+# The contact form handler is served at /api/contact/send.
+# RESEND_API_KEY is set as an encrypted env var on the "api" component.
+packages:
+  - name: contact
+    environment:
+      RESEND_API_KEY: "${RESEND_API_KEY}"
+    functions:
+      - name: send
+        runtime: "nodejs:22"
+        main: main
+        web: true
+        limits:
+          timeout: 10000
+          memory: 128

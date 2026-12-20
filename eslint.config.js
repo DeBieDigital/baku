@@ -37,4 +37,12 @@ export default [
       "react/prop-types": "off",
     },
   },
+  {
+    files: ["vite.config.js", "tests/**/*.js"],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    files: ["functions/**/*.js"],
+    languageOptions: { globals: globals.node, sourceType: "commonjs" },
+  },
 ];

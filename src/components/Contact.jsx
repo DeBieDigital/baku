@@ -1,19 +1,34 @@
-"use client";
-
 import { useState } from "react";
 import DiagonalButton from "./ui/DiagonalButton";
 import { Envelope, Phone } from "@phosphor-icons/react";
 import UnderlinedHeading from "./ui/UnderlinedHeading";
 
-export default function Contact() {
-  const [formData, setFormData] = useState({
-    naam: "",
-    email: "",
-    telefoon: "",
-    bericht: "",
-  });
+const CONTACT_ENDPOINT = "/api/contact/send";
 
-  const [status, setStatus] = useState(null); // 'success' | 'error' | null
+const EMPTY_FORM = {
+  naam: "",
+  email: "",
+  telefoon: "",
+  bericht: "",
+  // Honeypot, hidden from visitors. Bots that fill it are ignored server-side.
+  website: "",
+};
+
+const FIELD_LABELS = {
+  naam: "naam",
+  email: "e-mailadres",
+  telefoon: "telefoonnummer",
+  bericht: "bericht",
+};
+
+const inputClass =
+  "block w-full rounded-lg border border-gray-300 px-4 py-3 placeholder-gray-500 shadow-sm focus:border-bakublue focus:ring-bakublue font-light";
+
+export default function Contact() {
+  const [formData, setFormData] = useState(EMPTY_FORM);
+
+  const [status, setStatus] = useState(null); // 'success' | 'error' | 'invalid' | null
+  const [invalidFields, setInvalidFields] = useState([]);
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
@@ -28,9 +43,10 @@ export default function Contact() {
     e.preventDefault();
     setLoading(true);
     setStatus(null);
+    setInvalidFields([]);
 
     try {
-      const response = await fetch(import.meta.env.VITE_CONTACT_FORM_URL, {
+      const response = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -38,17 +54,20 @@ export default function Contact() {
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) {
-        throw new Error("Failed to submit form");
+      const result = await response.json().catch(() => ({}));
+
+      if (response.status === 400 && Array.isArray(result.fields)) {
+        setInvalidFields(result.fields);
+        setStatus("invalid");
+        return;
+      }
+
+      if (!response.ok || !result.ok) {
+        throw new Error(`Contact form returned ${response.status}`);
       }
 
       setStatus("success");
-      setFormData({
-        naam: "",
-        email: "",
-        telefoon: "",
-        bericht: "",
-      });
+      setFormData(EMPTY_FORM);
     } catch (error) {
       console.error("Form submission error:", error);
       setStatus("error");
@@ -80,14 +99,21 @@ export default function Contact() {
                 <dt className="sr-only">Telefoonnummer</dt>
                 <dd className="flex">
                   <Phone size={24} className="shrink-0 text-gray-400" />
-                  <span className="ml-3">+31 (0)6 29 42 59 26</span>
+                  <a href="tel:+31629425926" className="ml-3 hover:text-bakublue">
+                    +31 (0)6 29 42 59 26
+                  </a>
                 </dd>
               </div>
               <div className="mt-3">
                 <dt className="sr-only">Email</dt>
                 <dd className="flex">
                   <Envelope size={24} className="shrink-0 text-gray-400" />
-                  <span className="ml-3">info@bakumetaal.nl</span>
+                  <a
+                    href="mailto:info@bakumetaal.nl"
+                    className="ml-3 hover:text-bakublue"
+                  >
+                    info@bakumetaal.nl
+                  </a>
                 </dd>
               </div>
             </dl>
@@ -96,6 +122,18 @@ export default function Contact() {
         <div className="bg-white py-16 lg:col-span-3 lg:py-24 lg:pl-12">
           <div className="mx-auto max-w-lg lg:max-w-none">
             <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-y-6">
+              <div aria-hidden="true" className="absolute -left-[9999px]">
+                <label htmlFor="website">Laat dit veld leeg</label>
+                <input
+                  id="website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={handleChange}
+                />
+              </div>
               <div>
                 <label htmlFor="naam" className="sr-only">
                   Naam
@@ -106,9 +144,10 @@ export default function Contact() {
                   type="text"
                   placeholder="Naam"
                   autoComplete="name"
+                  maxLength={100}
                   value={formData.naam}
                   onChange={handleChange}
-                  className="block w-full rounded-lg border border-gray-300 px-4 py-3 placeholder-gray-900 shadow-sm focus:border-bakublue focus:ring-bakublue font-light"
+                  className={inputClass}
                   required
                 />
               </div>
@@ -122,9 +161,10 @@ export default function Contact() {
                   type="email"
                   placeholder="Email"
                   autoComplete="email"
+                  maxLength={254}
                   value={formData.email}
                   onChange={handleChange}
-                  className="block w-full rounded-lg border border-gray-300 px-4 py-3 placeholder-gray-900 shadow-sm focus:border-bakublue focus:ring-bakublue font-light"
+                  className={inputClass}
                   required
                 />
               </div>
@@ -135,12 +175,13 @@ export default function Contact() {
                 <input
                   id="telefoon"
                   name="telefoon"
-                  type="text"
-                  placeholder="Telefoonnummer"
+                  type="tel"
+                  placeholder="Telefoonnummer (optioneel)"
                   autoComplete="tel"
+                  maxLength={40}
                   value={formData.telefoon}
                   onChange={handleChange}
-                  className="block w-full rounded-lg border border-gray-300 px-4 py-3 placeholder-gray-900 shadow-sm focus:border-bakublue focus:ring-bakublue font-light"
+                  className={inputClass}
                 />
               </div>
               <div>
@@ -152,22 +193,42 @@ export default function Contact() {
                   name="bericht"
                   rows={4}
                   placeholder="Bericht"
+                  maxLength={5000}
                   value={formData.bericht}
                   onChange={handleChange}
-                  className="block w-full rounded-lg border border-gray-300 px-4 py-3 placeholder-gray-900 shadow-sm focus:border-bakublue focus:ring-bakublue font-light"
+                  className={inputClass}
                   required
                 />
               </div>
-              {status === "success" && (
-                <p className="text-green-600 font-light">
-                  Bedankt voor uw bericht! We nemen snel contact met u op.
-                </p>
-              )}
-              {status === "error" && (
-                <p className="text-red-600 font-light">
-                  Er is iets misgegaan. Probeer het later opnieuw.
-                </p>
-              )}
+              <div aria-live="polite">
+                {status === "success" && (
+                  <p className="text-green-700 font-light">
+                    Bedankt voor uw bericht! We nemen snel contact met u op.
+                  </p>
+                )}
+                {status === "invalid" && (
+                  <p className="text-red-600 font-light">
+                    Controleer uw{" "}
+                    {invalidFields
+                      .map((field) => FIELD_LABELS[field] || field)
+                      .join(", ")}{" "}
+                    en probeer het opnieuw.
+                  </p>
+                )}
+                {status === "error" && (
+                  <p className="text-red-600 font-light">
+                    Er is iets misgegaan bij het versturen. Probeer het later
+                    opnieuw of mail ons direct op{" "}
+                    <a
+                      href="mailto:info@bakumetaal.nl"
+                      className="font-medium underline"
+                    >
+                      info@bakumetaal.nl
+                    </a>
+                    .
+                  </p>
+                )}
+              </div>
               <div>
                 <DiagonalButton as="button" type="submit" disabled={loading}>
                   {loading ? "Versturen..." : "Verstuur"}
