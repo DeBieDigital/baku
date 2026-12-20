@@ -9,20 +9,17 @@ html {
   scroll-padding-top: 100px;
 }
 
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
+/* Visitors who ask their OS for less motion get no fades, count-ups or
+   scrolling product strip. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  100% {
-    transform: translateX(-50%);
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
-}
-
-.animate-marquee {
-  animation: marquee 20s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
 }

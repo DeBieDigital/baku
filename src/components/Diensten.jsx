@@ -21,26 +21,26 @@ import product11 from "../assets/product11.webp";
 import { useInView } from "react-intersection-observer";
 
 const collage = [
-  { src: draaien2, alt: "Draaien" },
-  { src: frezen, alt: "Frezen" },
-  { src: boren, alt: "Boren" },
-  { src: zagen, alt: "Zagen" },
-  { src: brootsen, alt: "Brootsen" },
-  { src: draad, alt: "Draad tappen/snijden" },
+  { src: draaien2, alt: "CNC-draaibank met klauwplaat en gereedschapsrevolver" },
+  { src: frezen, alt: "Vlakfrees op de CNC-freesbank" },
+  { src: boren, alt: "Spiraalboor in de boorkop" },
+  { src: zagen, alt: "Lintzaag die een rond profiel op maat zaagt" },
+  { src: brootsen, alt: "Brootsset met brootsnaalden en geleidebussen" },
+  { src: draad, alt: "Machinetappen voor het tappen van schroefdraad" },
 ];
 
 const producten = [
-  product1,
-  product2,
-  product3,
-  product4,
-  product5,
-  product6,
-  product7,
-  product8,
-  product9,
-  product10,
-  product11,
+  { src: product1, alt: "Blauw onderdeel met gefreesde sleuven" },
+  { src: product2, alt: "Gedraaide as met meerdere diameters" },
+  { src: product3, alt: "Gefreesd metalen blok met boring en tapgaten" },
+  { src: product4, alt: "Twee gefreesde blokken met boringen en tapgaten" },
+  { src: product5, alt: "Vier gedraaide ringen" },
+  { src: product6, alt: "Gedraaide ringen in verschillende maten" },
+  { src: product7, alt: "Drie gedraaide assen met insteek" },
+  { src: product8, alt: "Twee zeskantige onderdelen met boring" },
+  { src: product9, alt: "Metalen blokken met boringen en tapgaten" },
+  { src: product10, alt: "Gefreesde blokken met meerdere tapgaten" },
+  { src: product11, alt: "Drie gedraaide decoratieve pennen" },
 ];
 
 export default function Diensten() {
@@ -194,11 +194,11 @@ export default function Diensten() {
           <div className="product-container">
             <div className="animate-infinite-scroll">
               {/* First set of products */}
-              {producten.map((image, index) => (
+              {producten.map((product, index) => (
                 <div key={`first-${index}`} className="product-slide">
                   <img
-                    src={image}
-                    alt={`Product ${index + 1}`}
+                    src={product.src}
+                    alt={product.alt}
                     className="object-cover"
                     loading="lazy"
                     decoding="async"
@@ -209,11 +209,11 @@ export default function Diensten() {
               ))}
 
               {/* Duplicate set of products for seamless looping */}
-              {producten.map((image, index) => (
+              {producten.map((product, index) => (
                 <div key={`second-${index}`} className="product-slide">
                   <img
-                    src={image}
-                    alt={`Product ${index + 1}`}
+                    src={product.src}
+                    alt=""
                     className="object-cover"
                     loading="lazy"
                     decoding="async"

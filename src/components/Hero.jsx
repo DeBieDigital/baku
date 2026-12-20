@@ -3,7 +3,6 @@ import frezenzw from "../assets/frezen-zw.webp";
 import mainachtergrond from "../assets/main-achtergrond.webp";
 import mainachtergrondgroot from "../assets/main-achtergrond-groot.webp";
 import { ChatsCircle, Lightbulb, Target } from "@phosphor-icons/react";
-import Header from "./Header";
 
 const usps = [
   {
@@ -34,8 +33,7 @@ export default function Hero() {
 
   return (
     <div className="bg-white">
-      <Header />
-      <main>
+      <div>
         <div
           aria-hidden="true"
           className="absolute h-[200%] w-full lg:hidden"
@@ -99,7 +97,7 @@ export default function Hero() {
                   />
                   <img
                     src={frezenzw}
-                    alt="Metaalbewerking voorbeeld"
+                    alt="Vlakfrees aan het werk op de CNC-freesbank van BaKu metaalbewerking"
                     className="aspect-[3/2] w-full object-cover"
                     style={{
                       maxHeight: "400px",
@@ -145,7 +143,7 @@ export default function Hero() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

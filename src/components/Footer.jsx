@@ -57,8 +57,8 @@ export default function Footer() {
             className="mt-8 text-center text-sm/6 text-white md:order-1 md:mt-0"
             suppressHydrationWarning
           >
-            &copy; {new Date().getFullYear()} BaKu metaalbewerking. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} BaKu metaalbewerking. Alle rechten
+            voorbehouden.
           </p>
         </div>
       </div>

@@ -84,7 +84,7 @@ export default function Contact() {
             <UnderlinedHeading>Neem contact op</UnderlinedHeading>
             <p className="mt-3 text-base text-gray-900 font-light">
               Neem gerust contact met ons op via telefoon of e-mail. We staan
-              klaar om al uw vragen te beantwoorden en u verder te helpen met uw
+              klaar om al je vragen te beantwoorden en je verder te helpen met je
               project.
             </p>
             <dl className="mt-8 text-base text-gray-500">
@@ -203,12 +203,12 @@ export default function Contact() {
               <div aria-live="polite">
                 {status === "success" && (
                   <p className="text-green-700 font-light">
-                    Bedankt voor uw bericht! We nemen snel contact met u op.
+                    Bedankt voor je bericht! We nemen snel contact met je op.
                   </p>
                 )}
                 {status === "invalid" && (
                   <p className="text-red-600 font-light">
-                    Controleer uw{" "}
+                    Controleer je{" "}
                     {invalidFields
                       .map((field) => FIELD_LABELS[field] || field)
                       .join(", ")}{" "}

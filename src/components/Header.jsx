@@ -44,7 +44,7 @@ export default function Header({ actief }) {
                 onClick={() => setMobileMenuOpen(false)}
                 className="-m-2 inline-flex items-center justify-center rounded-lg p-2 text-gray-400"
               >
-                <span className="sr-only">Close menu</span>
+                <span className="sr-only">Menu sluiten</span>
                 <XMarkIcon aria-hidden="true" className="size-6" />
               </button>
             </div>
@@ -71,8 +71,14 @@ export default function Header({ actief }) {
           <div className="bg-bakublue">
             <div className="mx-auto flex py-2 max-w-7xl items-center justify-center px-4 sm:px-6 lg:px-8">
               <p className="flex-1 text-center text-sm font-medium text-white lg:flex-none">
-                Nieuw: STYLE BT-1500+ CNC-freesbank! Meer precisie, meer
-                capaciteit, we kunnen nu nog meer werk aan.
+                STYLE BT-1500+ CNC-freesbank: nauwkeurig freeswerk, ook aan
+                grote werkstukken.{" "}
+                <a
+                  href="/diensten/frezen/"
+                  className="whitespace-nowrap underline hover:no-underline"
+                >
+                  Meer over frezen
+                </a>
               </p>
             </div>
           </div>
@@ -83,9 +89,8 @@ export default function Header({ actief }) {
                 <div className="flex h-16 items-center justify-between">
                   <div className="hidden lg:flex lg:items-center">
                     <a href="/">
-                      <span className="sr-only">BaKu metaalbewerking</span>
                       <img
-                        alt="BaKu logo"
+                        alt="BaKu metaalbewerking"
                         src={headerimage}
                         className="h-8 w-auto"
                         width="320"
@@ -121,15 +126,14 @@ export default function Header({ actief }) {
                       onClick={() => setMobileMenuOpen(true)}
                       className="-ml-2 rounded-lg bg-white p-2 text-gray-400"
                     >
-                      <span className="sr-only">Open menu</span>
+                      <span className="sr-only">Menu openen</span>
                       <Bars3Icon aria-hidden="true" className="size-6" />
                     </button>
                   </div>
 
                   <a href="/" className="lg:hidden">
-                    <span className="sr-only">BaKu metaalbewerking</span>
                     <img
-                      alt="BaKu logo"
+                      alt="BaKu metaalbewerking"
                       src={headerimage}
                       className="h-8 w-auto"
                       width="320"
