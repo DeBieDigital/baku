@@ -1,4 +1,5 @@
 import { FacebookLogo, InstagramLogo } from "@phosphor-icons/react";
+import { business, werkgebiedTekst } from "../seo/business";
 
 const navigation = [
   {
@@ -26,6 +27,36 @@ export default function Footer() {
   return (
     <footer className="bg-bakublue">
       <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+        <div className="mb-10 text-center text-sm font-light text-white">
+          <p className="text-base font-medium">{business.naam}</p>
+          <address className="mt-2 not-italic">
+            {business.straat}, {business.postcode} {business.plaats}
+            <span aria-hidden="true" className="mx-2">
+              |
+            </span>
+            <a href={`tel:${business.telefoon}`} className="hover:underline">
+              {business.telefoonWeergave}
+            </a>
+            <span aria-hidden="true" className="mx-2">
+              |
+            </span>
+            <a href={`mailto:${business.email}`} className="hover:underline">
+              {business.email}
+            </a>
+          </address>
+          <p className="mt-2">
+            Metaalbewerking op maat in {business.plaats}, voor bedrijven en
+            particulieren in {werkgebiedTekst()} en omgeving.{" "}
+            <a
+              href={business.routeUrl}
+              className="underline hover:no-underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Route plannen
+            </a>
+          </p>
+        </div>
         <nav aria-label="Diensten" className="mb-8">
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-light text-white">
             {diensten.map((dienst) => (

@@ -2,6 +2,7 @@
 export default {
   content: [
     "./index.html",
+    "./404.html",
     "./diensten/**/*.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],

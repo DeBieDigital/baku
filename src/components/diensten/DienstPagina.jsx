@@ -96,7 +96,7 @@ export function ContactCta({ titel, tekst }) {
         Liever schriftelijk? Gebruik het{" "}
         <a
           href="/#contact"
-          className="font-medium text-bakublue hover:underline"
+          className="font-medium text-bakublue underline hover:no-underline"
         >
           contactformulier
         </a>

@@ -42,6 +42,11 @@ export default [
     languageOptions: { globals: globals.node },
   },
   {
+    // Server entry for prerendering, never hot-reloaded.
+    files: ["src/entry-server.jsx"],
+    rules: { "react-refresh/only-export-components": "off" },
+  },
+  {
     files: ["functions/**/*.js"],
     languageOptions: { globals: globals.node, sourceType: "commonjs" },
   },

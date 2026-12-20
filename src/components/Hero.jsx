@@ -1,5 +1,6 @@
 import { useInView } from "react-intersection-observer";
 import frezenzw from "../assets/frezen-zw.webp";
+import frezenzw800 from "../assets/frezen-zw-800.webp";
 import mainachtergrond from "../assets/main-achtergrond.webp";
 import mainachtergrondgroot from "../assets/main-achtergrond-groot.webp";
 import { ChatsCircle, Lightbulb, Target } from "@phosphor-icons/react";
@@ -88,15 +89,11 @@ export default function Hero() {
                   </p>
                 </div>
 
-                {/* Optimized image with picture element for responsive images */}
-                <picture className="rounded-xl overflow-hidden block">
-                  <source
-                    srcSet={`${frezenzw} 1200w`}
-                    type="image/webp"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
+                <div className="rounded-xl overflow-hidden">
                   <img
                     src={frezenzw}
+                    srcSet={`${frezenzw800} 800w, ${frezenzw} 1200w`}
+                    sizes="(min-width: 1024px) 50vw, 100vw"
                     alt="Vlakfrees aan het werk op de CNC-freesbank van BaKu metaalbewerking"
                     className="aspect-[3/2] w-full object-cover"
                     style={{
@@ -108,7 +105,7 @@ export default function Hero() {
                     width="1200"
                     height="809"
                   />
-                </picture>
+                </div>
               </div>
 
               <div
@@ -130,9 +127,9 @@ export default function Hero() {
                       {usp.imageSrc}
                     </div>
                     <div className="mt-4 sm:ml-6 sm:mt-0 lg:ml-0 lg:mt-6">
-                      <h3 className="text-lg text-gray-900 font-medium tracking-tight">
+                      <h2 className="text-lg text-gray-900 font-medium tracking-tight">
                         {usp.naam}
-                      </h3>
+                      </h2>
                       <p className="mt-2 text-lg text-gray-900 font-light">
                         {usp.beschrijving}
                       </p>

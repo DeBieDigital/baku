@@ -58,6 +58,7 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         main: resolve(root, "index.html"),
+        notFound: resolve(root, "404.html"),
         diensten: resolve(root, "diensten/index.html"),
         cncDraaien: resolve(root, "diensten/cnc-draaien/index.html"),
         frezen: resolve(root, "diensten/frezen/index.html"),

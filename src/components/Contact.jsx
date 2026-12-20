@@ -2,6 +2,7 @@ import { useState } from "react";
 import DiagonalButton from "./ui/DiagonalButton";
 import { Envelope, Phone } from "@phosphor-icons/react";
 import UnderlinedHeading from "./ui/UnderlinedHeading";
+import { business, werkgebiedTekst } from "../seo/business";
 
 const CONTACT_ENDPOINT = "/api/contact/send";
 
@@ -91,8 +92,18 @@ export default function Contact() {
               <div>
                 <dt className="sr-only">Adres</dt>
                 <dd>
-                  <p>Cromvoirtseweg 3</p>
-                  <p>5268 LJ Helvoirt</p>
+                  <p>{business.straat}</p>
+                  <p>
+                    {business.postcode} {business.plaats}
+                  </p>
+                  <a
+                    href={business.routeUrl}
+                    className="mt-1 inline-block text-bakublue underline hover:no-underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Route plannen
+                  </a>
                 </dd>
               </div>
               <div className="mt-6">
@@ -117,6 +128,14 @@ export default function Contact() {
                 </dd>
               </div>
             </dl>
+            <h3 className="mt-10 text-lg font-medium tracking-tight text-bakublue">
+              Werkgebied
+            </h3>
+            <p className="mt-2 text-base text-gray-900 font-light">
+              Vanuit onze werkplaats in {business.plaats} maken we onderdelen
+              voor bedrijven en particulieren in {werkgebiedTekst()} en
+              omgeving. Zit je verder weg? Neem gerust contact op.
+            </p>
           </div>
         </div>
         <div className="bg-white py-16 lg:col-span-3 lg:py-24 lg:pl-12">

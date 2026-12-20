@@ -1,7 +1,11 @@
 
-export default function UnderlinedHeading({ children, className = "" }) {
+export default function UnderlinedHeading({
+  children,
+  className = "",
+  as: Heading = "h2",
+}) {
   return (
-    <h2
+    <Heading
       className={`text-4xl font-bold tracking-tight md:text-5xl text-left mb-8 ${className}`}
     >
       <span className="relative whitespace-nowrap text-bakublue">
@@ -15,6 +19,6 @@ export default function UnderlinedHeading({ children, className = "" }) {
         </svg>
         <span className="relative">{children}</span>
       </span>
-    </h2>
+    </Heading>
   );
 }

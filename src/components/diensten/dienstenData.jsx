@@ -6,7 +6,11 @@ import brootsen from "../../assets/brootsen.webp";
 import draad from "../../assets/draad.webp";
 
 const link = (href, tekst) => (
-  <a key={href} href={href} className="text-bakublue hover:underline">
+  <a
+    key={href}
+    href={href}
+    className="text-bakublue underline hover:no-underline"
+  >
     {tekst}
   </a>
 );

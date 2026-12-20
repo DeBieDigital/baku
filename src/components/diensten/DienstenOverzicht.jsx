@@ -26,7 +26,7 @@ export default function DienstenOverzicht() {
           </nav>
 
           <div className="mt-6 max-w-3xl">
-            <UnderlinedHeading>Diensten</UnderlinedHeading>
+            <UnderlinedHeading as="h1">Diensten</UnderlinedHeading>
             <p className="mt-4 text-lg text-gray-900 font-light">
               BaKu metaalbewerking draait, freest, boort, zaagt, brootst en tapt
               draad voor bedrijven en particulieren. Van enkelstuks tot kleine
