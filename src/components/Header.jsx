@@ -1,5 +1,4 @@
 import { useState } from "react";
-import PropTypes from "prop-types";
 import headerimage from "../assets/header-image.webp";
 import { FacebookLogo, InstagramLogo } from "@phosphor-icons/react";
 import {
@@ -89,8 +88,8 @@ export default function Header({ actief }) {
                         alt="BaKu logo"
                         src={headerimage}
                         className="h-8 w-auto"
-                        width="1920"
-                        height="600"
+                        width="320"
+                        height="100"
                         fetchPriority="high"
                       />
                     </a>
@@ -133,8 +132,8 @@ export default function Header({ actief }) {
                       alt="BaKu logo"
                       src={headerimage}
                       className="h-8 w-auto"
-                      width="1920"
-                      height="600"
+                      width="320"
+                      height="100"
                       fetchPriority="high"
                     />
                   </a>
@@ -188,7 +187,3 @@ export default function Header({ actief }) {
     </>
   );
 }
-
-Header.propTypes = {
-  actief: PropTypes.string,
-};

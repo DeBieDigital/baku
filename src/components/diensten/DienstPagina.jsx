@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import Header from "../Header";
 import Footer from "../Footer";
 import DiagonalButton from "../ui/DiagonalButton";
@@ -28,10 +27,6 @@ function Breadcrumb({ naam }) {
     </nav>
   );
 }
-
-Breadcrumb.propTypes = {
-  naam: PropTypes.string.isRequired,
-};
 
 function MachineCard({ machine }) {
   return (
@@ -76,20 +71,6 @@ function MachineCard({ machine }) {
   );
 }
 
-MachineCard.propTypes = {
-  machine: PropTypes.shape({
-    naam: PropTypes.string.isRequired,
-    afbeelding: PropTypes.string,
-    specs: PropTypes.arrayOf(
-      PropTypes.shape({
-        label: PropTypes.string.isRequired,
-        waarde: PropTypes.string.isRequired,
-      }),
-    ),
-    tekst: PropTypes.node,
-  }).isRequired,
-};
-
 export function ContactCta({ titel, tekst }) {
   return (
     <section className="mt-16 rounded-2xl border border-gray-100 bg-gray-50/60 px-6 py-10 sm:px-10">
@@ -125,11 +106,6 @@ export function ContactCta({ titel, tekst }) {
   );
 }
 
-ContactCta.propTypes = {
-  titel: PropTypes.string.isRequired,
-  tekst: PropTypes.string.isRequired,
-};
-
 function Related({ slugs }) {
   const items = slugs.map((slug) => dienstBySlug(slug)).filter(Boolean);
   if (items.length === 0) return null;
@@ -153,10 +129,6 @@ function Related({ slugs }) {
     </section>
   );
 }
-
-Related.propTypes = {
-  slugs: PropTypes.arrayOf(PropTypes.string).isRequired,
-};
 
 export default function DienstPagina({ slug }) {
   const dienst = dienstBySlug(slug);
@@ -190,8 +162,8 @@ export default function DienstPagina({ slug }) {
               src={dienst.heroImage}
               alt={dienst.heroAlt}
               className="rounded-xl bg-gray-100 shadow-xl"
-              width="2174"
-              height="1464"
+              width="1200"
+              height="809"
             />
           </div>
 
@@ -234,7 +206,3 @@ export default function DienstPagina({ slug }) {
     </div>
   );
 }
-
-DienstPagina.propTypes = {
-  slug: PropTypes.string.isRequired,
-};

@@ -292,6 +292,11 @@ export const diensten = [
   },
 ];
 
+// "/diensten/" -> "", "/diensten/frezen" or "/diensten/frezen/" -> "frezen"
+export function dienstSlugFromPath(pathname) {
+  return pathname.replace(/^\/diensten\/?/, "").replace(/\/$/, "");
+}
+
 export function dienstBySlug(slug) {
   return diensten.find((d) => d.slug === slug);
 }

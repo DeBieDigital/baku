@@ -1,23 +1,23 @@
-import draaien2 from "../assets/draaien2.webp";
-import frezen from "../assets/frezen.webp";
-import boren from "../assets/boren.webp";
-import zagen from "../assets/zagen.webp";
-import brootsen from "../assets/brootsen.webp";
-import draad from "../assets/draad.webp";
+import draaien2 from "../assets/draaien2-600.webp";
+import frezen from "../assets/frezen-600.webp";
+import boren from "../assets/boren-600.webp";
+import zagen from "../assets/zagen-600.webp";
+import brootsen from "../assets/brootsen-600.webp";
+import draad from "../assets/draad-600.webp";
 import UnderlinedHeading from "./ui/UnderlinedHeading";
 import DienstKaart from "./diensten/DienstKaart";
 import { diensten } from "./diensten/dienstenData";
-import product1 from "../assets/product1.jpg";
-import product2 from "../assets/product2.jpg";
-import product3 from "../assets/product3.jpg";
-import product4 from "../assets/product4.jpg";
-import product5 from "../assets/product5.jpg";
-import product6 from "../assets/product6.jpg";
-import product7 from "../assets/product7.jpg";
-import product8 from "../assets/product8.jpg";
-import product9 from "../assets/product9.jpg";
-import product10 from "../assets/product10.jpg";
-import product11 from "../assets/product11.jpg";
+import product1 from "../assets/product1.webp";
+import product2 from "../assets/product2.webp";
+import product3 from "../assets/product3.webp";
+import product4 from "../assets/product4.webp";
+import product5 from "../assets/product5.webp";
+import product6 from "../assets/product6.webp";
+import product7 from "../assets/product7.webp";
+import product8 from "../assets/product8.webp";
+import product9 from "../assets/product9.webp";
+import product10 from "../assets/product10.webp";
+import product11 from "../assets/product11.webp";
 import { useInView } from "react-intersection-observer";
 
 const collage = [
@@ -180,8 +180,8 @@ export default function Diensten() {
                   style={{ filter: "brightness(0.95) contrast(0.95)" }}
                   loading="lazy"
                   decoding="async"
-                  width="2174"
-                  height="1464"
+                  width="600"
+                  height="405"
                 />
               ))}
             </div>
@@ -202,8 +202,8 @@ export default function Diensten() {
                     className="object-cover"
                     loading="lazy"
                     decoding="async"
-                    width="2600"
-                    height="1750"
+                    width="624"
+                    height="420"
                   />
                 </div>
               ))}
@@ -217,8 +217,8 @@ export default function Diensten() {
                     className="object-cover"
                     loading="lazy"
                     decoding="async"
-                    width="2600"
-                    height="1750"
+                    width="624"
+                    height="420"
                     aria-hidden="true"
                   />
                 </div>

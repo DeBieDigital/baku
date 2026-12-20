@@ -52,7 +52,11 @@ export default function Footer() {
               </a>
             ))}
           </div>
-          <p className="mt-8 text-center text-sm/6 text-white md:order-1 md:mt-0">
+          {/* The year is prerendered at build time; it may differ on the client. */}
+          <p
+            className="mt-8 text-center text-sm/6 text-white md:order-1 md:mt-0"
+            suppressHydrationWarning
+          >
             &copy; {new Date().getFullYear()} BaKu metaalbewerking. All rights
             reserved.
           </p>

@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 
 export default function DienstKaart({ dienst, headingAs: Heading = "h2" }) {
   return (
@@ -18,12 +17,3 @@ export default function DienstKaart({ dienst, headingAs: Heading = "h2" }) {
     </a>
   );
 }
-
-DienstKaart.propTypes = {
-  dienst: PropTypes.shape({
-    slug: PropTypes.string.isRequired,
-    naam: PropTypes.string.isRequired,
-    kaartTekst: PropTypes.string.isRequired,
-  }).isRequired,
-  headingAs: PropTypes.string,
-};

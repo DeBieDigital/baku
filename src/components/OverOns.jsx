@@ -6,7 +6,9 @@ import { useState, useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 
 const StatValue = ({ value, inView }) => {
-  const [displayValue, setDisplayValue] = useState(0);
+  // Start at the final value so the prerendered HTML shows the real number;
+  // the count-up animation starts from 0 once the stats scroll into view.
+  const [displayValue, setDisplayValue] = useState(value);
 
   useEffect(() => {
     if (!inView) return;
@@ -72,8 +74,8 @@ export default function OverOns() {
               className="size-full object-cover bg-gray-100 opacity-90 shadow-xl"
               loading="lazy"
               decoding="async"
-              width="1688"
-              height="1266"
+              width="1280"
+              height="960"
             />
           </div>
           <div className="absolute inset-0 bg-white/65" />
@@ -203,8 +205,8 @@ export default function OverOns() {
                 }}
                 loading="lazy"
                 decoding="async"
-                width="2174"
-                height="1464"
+                width="1200"
+                height="809"
               />
             </div>
           </div>

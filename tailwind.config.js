@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Saira", "sans-serif"],
+        sans: ["Saira Variable", "Saira", "sans-serif"],
       },
       colors: {
         bakublue: "#065495",

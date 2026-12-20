@@ -52,9 +52,10 @@ function contactApiDev() {
 export default defineConfig({
   plugins: [react(), contactApiDev()],
   build: {
-    target: "esnext",
     cssCodeSplit: true,
-    rollupOptions: {
+    // Keep every image a separate, cacheable file instead of base64 in JS/HTML.
+    assetsInlineLimit: 0,
+    rolldownOptions: {
       input: {
         main: resolve(root, "index.html"),
         diensten: resolve(root, "diensten/index.html"),
@@ -69,12 +70,16 @@ export default defineConfig({
         ),
       },
       output: {
-        manualChunks: {
-          vendor: ["react", "react-dom"],
-          ui: [
-            "@headlessui/react",
-            "@heroicons/react",
-            "@phosphor-icons/react",
+        codeSplitting: {
+          groups: [
+            {
+              name: "vendor",
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+            },
+            {
+              name: "ui",
+              test: /node_modules[\\/](@headlessui|@heroicons|@phosphor-icons|@floating-ui|@react-aria|@tanstack)[\\/]/,
+            },
           ],
         },
       },

@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 
 export default function DiagonalButton({
   as: Component = "a",
@@ -32,12 +31,3 @@ export default function DiagonalButton({
     </Component>
   );
 }
-
-DiagonalButton.propTypes = {
-  as: PropTypes.elementType,
-  href: PropTypes.string,
-  children: PropTypes.node.isRequired,
-  className: PropTypes.string,
-  type: PropTypes.string,
-  onClick: PropTypes.func,
-};

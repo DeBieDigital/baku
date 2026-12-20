@@ -107,8 +107,8 @@ export default function Hero() {
                       objectPosition: "center",
                     }}
                     fetchPriority="high"
-                    width="2174"
-                    height="1464"
+                    width="1200"
+                    height="809"
                   />
                 </picture>
               </div>

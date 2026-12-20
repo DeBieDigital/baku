@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 
 export default function UnderlinedHeading({ children, className = "" }) {
   return (
@@ -19,8 +18,3 @@ export default function UnderlinedHeading({ children, className = "" }) {
     </h2>
   );
 }
-
-UnderlinedHeading.propTypes = {
-  children: PropTypes.node.isRequired,
-  className: PropTypes.string,
-};
